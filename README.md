@@ -2,7 +2,9 @@
 
 # Fineract Docker image (Apache Fineract 1.16)
 
-> Have any questions, feedback or need help (e.g. setup, hardened images, etc.)? Reach out to [contact@upstreamyard.com](mailto:contact@upstreamyard.com)
+[![Running Fineract in production? Email an engineer](https://img.shields.io/badge/Running_Fineract_in_production%3F-Email_an_engineer-0a7d3b?style=for-the-badge)](mailto:contact@upstreamyard.com?subject=Fineract%20image%3A%20&body=What%20we%20run%20Fineract%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)
+
+**Questions about this image?** We build and test it, and we answer every email ourselves, usually within two days. Ask about upgrades, configuration, hardened or custom images, or anything else. A one-line question is fine: **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Fineract%20image%3A%20)**
 
 Production-ready, multi-arch (`amd64`, `arm64`) and signed **Apache Fineract Docker image**, with a **version tag for every Apache Fineract release**, built from the signed Apache binary release. Fineract's own image has had no version tags since 1.12.1, and its `latest` tag is an unreleased development build. This image is **secure by default**: `FINERACT_ADMIN_PASSWORD` replaces the default `mifos`/`password` login, every container gets its own TLS certificate instead of the public built-in one, and it runs as non-root with a healthcheck. **PostgreSQL and MariaDB** drivers are included, **document uploads work** and persist in a volume, and the image runs as read, write or batch instance for **high availability and scaling**. Use it with Docker Compose, or on Kubernetes with our **[Fineract Helm chart](https://github.com/upstreamyard/helm-charts/tree/main/charts/fineract)**.
 
@@ -162,6 +164,8 @@ Running the image yourself:
 4. Set a memory limit of at least 2 GiB; the heap is 60% of it.
 5. The container works with `runAsNonRoot: true`, `readOnlyRootFilesystem: true` (plus an `emptyDir` at `/tmp`) and all capabilities dropped.
 
+> **Not sure about your values or manifests?** [Tell us about your setup](mailto:contact@upstreamyard.com?subject=Fineract%20on%20Kubernetes%3A%20) and we'll share what we found while testing.
+
 ## Migrating to this image
 
 **From `apache/fineract`:** the environment variables are the same, so keep them.
@@ -239,5 +243,19 @@ docker buildx imagetools inspect upstreamyard/fineract:1.16 --format '{{ json .S
 | Our packaging (Dockerfile, scripts) | Apache-2.0 | – | this repository |
 
 ## Support
+
+### Talk to the people who build this image
+
+Email **[contact@upstreamyard.com](mailto:contact@upstreamyard.com?subject=Fineract%20image%3A%20&body=What%20we%20run%20Fineract%20for%3A%0D%0A%0D%0AWhere%20we%20are%20stuck%20or%20what%20we%20need%3A%0D%0A)**. The maintainers of this image read and answer it.
+
+You can write to us about:
+
+- **setup:** configuration, connecting Fineract to your other services, Kubernetes manifests;
+- **problems:** a failing upgrade, a container that won't start, errors you can't explain;
+- **security:** hardened or minimal images, custom base images, CVEs in the image.
+
+Not sure if your question fits? Send it anyway. Two sentences about what you run and where you're stuck are enough.
+
+### Bugs
 
 Issues with the image: [open an issue here](https://github.com/upstreamyard/fineract/issues). Questions about using Fineract: [Fineract's mailing lists and chat](https://fineract.apache.org/#contribute).
